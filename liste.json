@@ -1,0 +1,9 @@
+{
+ "schema": "ohs-production-freigabe/1",
+ "commits": [
+  "1111111111111111111111111111111111111111",
+  "24bed30a0d399d9db551e151675e5bf30a7445e7"
+ ],
+ "gueltig_bis": "2026-12-02T22:42:30Z",
+ "nonce": "t3r"
+}
