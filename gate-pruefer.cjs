@@ -86,11 +86,13 @@ async function entscheiden(env, cfg, holeText, jetzt) {
 
 module.exports = { signaturPruefen, entscheiden, pubkeyAusZeile, NAMESPACE };
 
-if (require.main === module) {        // Befehlszeile (nur Prototyp): node gate-pruefer.cjs <freigabeUrl> <signaturUrl> "<pubkey-zeile>"
-  const [freigabeUrl, signaturUrl, pubkey] = process.argv.slice(2);
-  const holen = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); };
+if (require.main === module) {        // Befehlszeile (Test v2): ohne Argumente gelten die festen Werte unten (Vercel begrenzt den Ignored-Build-Step-Befehl auf 256 Zeichen)
+  const R = "https://raw.githubusercontent.com/franzzweimuellerarbeit/ohs-gate-test/gate/";
+  const PUB = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ8a9Bz6BJguLp+1CM3xbMhQeHThwCRh6JqxqD9GSDlt";
+  const [freigabeUrl = R + "liste.json", signaturUrl = R + "liste.json.sig", pubkey = PUB] = process.argv.slice(2);
+  const holen = async (u) => { const r = await fetch(u + "?t=" + Date.now()); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); };
   entscheiden(process.env, { freigabeUrl, signaturUrl, pubkey, namespace: NAMESPACE }, holen, new Date()).then((e) => {
     console.log((e.bauen ? "BAUEN: " : "UEBERSPRINGEN: ") + e.grund);
-    process.exit(e.bauen ? 1 : 0);      // Vercel: 1 = bauen, 0 = ueberspringen
-  });
+    process.exit(e.bauen ? 42 : 0);     // v2: 42 = bauen (eindeutiger Code; jeder andere Ausgang inkl. Absturz = ueberspringen). Der Vercel-Befehl bildet 42 auf Exit 1 ab.
+  }, () => process.exit(0));
 }
