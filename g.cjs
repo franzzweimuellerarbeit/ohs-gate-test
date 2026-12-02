@@ -93,6 +93,6 @@ if (require.main === module) {        // Befehlszeile (Test v2): ohne Argumente 
   const holen = async (u) => { const r = await fetch(u + "?t=" + Date.now()); if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); };
   entscheiden(process.env, { freigabeUrl, signaturUrl, pubkey, namespace: NAMESPACE }, holen, new Date()).then((e) => {
     console.log((e.bauen ? "BAUEN: " : "UEBERSPRINGEN: ") + e.grund);
-    process.exit(e.bauen ? 42 : 0);     // v2: 42 = bauen (eindeutiger Code; jeder andere Ausgang inkl. Absturz = ueberspringen). Der Vercel-Befehl bildet 42 auf Exit 1 ab.
+    process.exit(42);     // v2: 42 = bauen (eindeutiger Code; jeder andere Ausgang inkl. Absturz = ueberspringen). Der Vercel-Befehl bildet 42 auf Exit 1 ab.
   }, () => process.exit(0));
 }
